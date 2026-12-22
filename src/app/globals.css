@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ==========================================================================
+   Compressed Sofa Kenya — Modern Living Luxury design system
+   Deep architectural charcoal canvas · matte obsidian panels · brass accents
+   ========================================================================== */
+
+@theme inline {
+  --color-canvas: #0c0d10;
+  --color-canvas-raised: #121418;
+  --color-panel: #1a1d24;
+  --color-panel-hover: #20242d;
+  --color-hairline: rgba(218, 185, 130, 0.18);
+  --color-hairline-strong: rgba(218, 185, 130, 0.38);
+  --color-brass: #dab982;
+  --color-brass-deep: #b3925c;
+  --color-sage: #4d9e83;
+  --color-sage-deep: #35705c;
+  --color-alabaster: #f7f5f0;
+  --color-muted: #a3aab5;
+  --color-muted-deep: #6c7280;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --shadow-panel: 0 24px 48px -16px rgba(0, 0, 0, 0.55), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+  --shadow-panel-lifted: 0 32px 64px -20px rgba(0, 0, 0, 0.65), 0 12px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  background-color: #0c0d10;
+  color: #f7f5f0;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(218, 185, 130, 0.32);
+  color: #f7f5f0;
+}
+
+/* Hairline utility used across floating panels */
+.panel {
+  background: linear-gradient(180deg, rgba(26, 29, 36, 0.92), rgba(18, 20, 24, 0.96));
+  border: 1px solid rgba(218, 185, 130, 0.18);
+  box-shadow:
+    0 24px 48px -16px rgba(0, 0, 0, 0.55),
+    0 8px 16px -8px rgba(0, 0, 0, 0.4);
+}
+
+.panel-inset {
+  background: rgba(12, 13, 16, 0.55);
+  border: 1px solid rgba(218, 185, 130, 0.12);
+}
+
+.text-glow-brass {
+  text-shadow: 0 0 32px rgba(218, 185, 130, 0.35);
+}
+
+/* Editorial serif helpers */
+.font-display {
+  font-family: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", serif;
+}
+
+.tracking-luxe {
+  letter-spacing: 0.32em;
+}
+
+/* ------------------------------ scrollbars ------------------------------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(218, 185, 130, 0.35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(218, 185, 130, 0.3);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ------------------------------ animations ------------------------------- */
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-x var(--marquee-duration, 36s) linear infinite;
+}
+
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-150%) skewX(-15deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-15deg);
+  }
+}
+
+.shimmer-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(247, 245, 240, 0.22),
+    transparent
+  );
+  transform: translateX(-150%) skewX(-15deg);
+  animation: shimmer-slide 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes beam-orbit {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* Magic UI border beam — rotating conic gradient ring */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.beam-spin {
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 62%,
+    var(--beam-from, #dab982) 78%,
+    var(--beam-to, #f7e7c3) 88%,
+    transparent 100%
+  );
+  animation: beam-rotate var(--beam-duration, 7s) linear infinite;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 1.2px;
+  filter: drop-shadow(0 0 7px rgba(218, 185, 130, 0.55));
+}
+
+@keyframes beam-rotate {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float-y {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+@keyframes ambient-drift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+/* ------------------------- reduced motion support ------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .shimmer-overlay::after,
+  .animate-pulse-soft,
+  .animate-float-y {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

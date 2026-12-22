@@ -1,0 +1,54 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files — never commit secrets
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# ---------------------------------------------------------------
+# Media pipeline: raw sources stay OUT of the repository.
+# Only optimized web assets under public/ are committed.
+# ---------------------------------------------------------------
+/tmp/
+*.zip
+upload/
+download/
+
+# Local store data (demo order persistence — Phase 2 swaps in a real DB)
+/.data/
+
+# sandbox environment folders (not part of the storefront)
+/skills/
+/scripts/
+
+# generation working logs
+gen-ads-status.log
+
+# generated originals (web-optimized versions are committed)
+public/images/*.png
